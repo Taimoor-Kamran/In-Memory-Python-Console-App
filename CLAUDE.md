@@ -208,3 +208,67 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Available Agents Reference
+
+The following specialized agents can be invoked using the Task tool with `subagent_type`:
+
+### Built-in Agents
+
+| Agent | Description | Use When |
+|-------|-------------|----------|
+| `general-purpose` | General-purpose agent for researching complex questions, searching for code, and executing multi-step tasks | Multi-step tasks, complex searches where you're not confident you'll find the right match quickly |
+| `Explore` | Fast agent specialized for exploring codebases | Finding files by patterns (e.g., `src/**/*.tsx`), searching code for keywords, answering questions about codebase structure. Specify thoroughness: `quick`, `medium`, or `very thorough` |
+| `Plan` | Software architect agent for designing implementation plans | Planning implementation strategy for a task; returns step-by-step plans, identifies critical files, considers architectural trade-offs |
+| `claude-code-guide` | Documentation guide for Claude Code CLI and Agent SDK | Questions about Claude Code features, hooks, slash commands, MCP servers, settings, IDE integrations, keyboard shortcuts, or Claude Agent SDK |
+| `todo-task-manager` | Task CRUD operations agent for Phase I Todo app | Implementing add, list, update, delete, and mark-complete operations for in-memory console Todo app after specs are approved |
+| `statusline-setup` | Status line configuration agent | Configuring the user's Claude Code status line setting |
+
+### Project Agents (Hackathon II Phase I)
+
+| Agent | Description | Use When |
+|-------|-------------|----------|
+| `todo-spec-manager` | SDD workflow compliance enforcer | Enforcing spec-driven development workflow, validating specs exist before implementation, checking constitution → specify → plan → tasks → implement sequence, blocking scope violations (databases, files, web, GUI) |
+| `todo-domain-agent` | Business rules and domain expert | Defining acceptance criteria, clarifying edge cases, validating user stories, specifying validation rules, answering "what should happen when..." questions |
+| `python-cli-agent` | CLI patterns advisor | Designing CLI interaction patterns, argument parsing strategy, menu loop structure, input prompts, output formatting, error messages, Python best practices for console apps |
+| `hackathon-review-agent` | Rubric alignment reviewer | Evaluating artifacts against Hackathon II Phase I rubric, assessing scoring potential, validating submission readiness, checking bonus point eligibility, reviewing before finalizing specs/plans |
+
+### Agent Invocation Examples
+
+```markdown
+# Explore codebase structure
+Task(subagent_type="Explore", prompt="Find all API endpoints - medium thoroughness")
+
+# Plan an implementation
+Task(subagent_type="Plan", prompt="Design implementation for user authentication feature")
+
+# Get Claude Code documentation
+Task(subagent_type="claude-code-guide", prompt="How do I configure MCP servers?")
+
+# Research and multi-step tasks
+Task(subagent_type="general-purpose", prompt="Find all usages of deprecated API and suggest replacements")
+
+# Validate SDD workflow compliance (Project Agent)
+Task(subagent_type="todo-spec-manager", prompt="Verify add-task spec is approved before implementation")
+
+# Get domain rules for edge cases (Project Agent)
+Task(subagent_type="todo-domain-agent", prompt="Define behavior when user tries to delete non-existent task")
+
+# Get CLI pattern recommendations (Project Agent)
+Task(subagent_type="python-cli-agent", prompt="Recommend input validation patterns for task title")
+
+# Review against hackathon rubric (Project Agent)
+Task(subagent_type="hackathon-review-agent", prompt="Evaluate current specs against Phase I rubric")
+```
+
+### Agent Selection Guidelines
+
+1. **Prefer `Explore`** for codebase questions and file/code searches
+2. **Prefer `Plan`** before implementing non-trivial features
+3. **Use `general-purpose`** for complex multi-step research tasks
+4. **Use `claude-code-guide`** for tooling/CLI questions
+5. **Use `todo-task-manager`** specifically for Phase I Todo app CRUD operations
+6. **Use `todo-spec-manager`** to enforce SDD workflow and block scope violations
+7. **Use `todo-domain-agent`** for business rules and acceptance criteria
+8. **Use `python-cli-agent`** for CLI design decisions during planning
+9. **Use `hackathon-review-agent`** before finalizing specs, plans, or submissions
